@@ -1,0 +1,118 @@
+/*
+ Problem 1: Discount Discount Discount
+
+*/ 
+
+
+function newPrice(currentPrice, discount) {
+if (typeof currentPrice !== 'number' || typeof discount !== 'number') {
+  return "Invalid";
+}
+
+else if (discount < 0 || discount > 100) {
+  return "Invalid";
+}
+else {
+
+    const finalPrice = currentPrice - ((currentPrice * discount) / 100);
+    return finalPrice.toFixed(3);
+}
+}
+
+/*
+
+Ans 2: OTP Validation
+
+*/
+
+
+function validOTP(OTP){
+  if(OTP.length == 8 && OTP[0] == "p" && OTP[1] == "h" && OTP[2] == "-"){
+    return true;
+  
+
+if (OTP == String){
+  return true;
+}
+}
+else{
+    return false;
+}
+
+console.log(validOTP(OTP));
+}
+
+
+/*Ans 3: Final Score Calculation
+*/
+
+
+function finalScore (rightNumber, wrongNumber, blankNumber) {
+  if (rightNumber + wrongNumber + blankNumber !== 100) {
+    return "Invalid";
+  }
+  else {
+    const score = rightNumber - (wrongNumber * 0.5);
+    return Math.round(score);
+  }
+}
+
+/*Ans 4: Gono Vote
+*/
+
+
+const gonoVotes = ["ha", "na", "ha", "na", "ha"];
+
+function gonoVote(gonoVotes) {
+  if (!Array.isArray(gonoVotes)) {
+      return "Invalid";
+  } else if (!gonoVotes.every(vote => typeof vote === "string")) {
+      return "Invalid";
+  }
+
+  let ha = 0;
+  let na = 0;
+
+  for (let vote of gonoVotes) {
+      if (vote === "ha") {
+          ha++;
+      } else if (vote === "na") {
+          na++;
+      }
+
+}
+
+if (ha > na) {
+    return true;
+} else if (na > ha) {
+    return false;
+} else {
+    return "equal";
+}
+}
+
+
+console.log(gonoVote(gonoVotes));
+
+/*Ans 5: Trim the String
+*/
+
+
+function analyzeText(text) {
+  if (typeof text !== "string") {
+    return "Invalid";
+  } else if (text.trim() === "") {
+    return "Invalid";
+  }
+
+  const words = text.trim().split(" ");
+  const totalChars = text.replace(/\s/g, "").length;
+  let longWord = "";
+  for (let word of words) {
+    if (word.length > longWord.length) {
+      longWord = word;
+    }
+  }
+
+  return { "longWords": longWord, Tokens: totalChars };
+}
