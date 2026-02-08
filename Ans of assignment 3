@@ -116,3 +116,5 @@ function analyzeText(text) {
 
   return { "longWords": longWord, Tokens: totalChars };
 }
+
+console.log(analyzeText("A quick brown fox"));
